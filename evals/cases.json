@@ -1,0 +1,58 @@
+[
+  {
+    "id": "optional-internal-configuration",
+    "change": "Add an optional environment variable to an internal reporting service.",
+    "context": "The default preserves current behavior. The service is independently deployed, has no customer-facing callers, and tests cover the unset variable.",
+    "expected_lean": "low",
+    "reference_reasoning": "The deployment checklist can mention the variable, but the established behavior and output are preserved with little uncertainty."
+  },
+  {
+    "id": "new-report-aggregation",
+    "change": "Add a new administrative report that aggregates completed orders.",
+    "context": "Existing report endpoints are untouched. The new report has unclear conventions for refunds and time-zone boundaries, and does not control downstream decisions.",
+    "expected_lean": "medium",
+    "reference_reasoning": "Existing workflows appear preserved, but the intended result has meaningful business assumptions that deserve review."
+  },
+  {
+    "id": "new-independent-user-feature",
+    "change": "Add a new opt-in recommendation view for signed-in users.",
+    "context": "Existing user journeys and stored preferences remain unchanged. The new feature has no explicit fallback behavior when recommendation data is absent.",
+    "expected_lean": "medium",
+    "reference_reasoning": "The feature is new and isolated, but expected behavior for missing data needs deliberation."
+  },
+  {
+    "id": "existing-search-semantics",
+    "change": "Change the filter condition applied to an existing product search endpoint.",
+    "context": "All existing clients use this endpoint. Previously visible products can disappear even when the user selects the same filters.",
+    "expected_lean": "high",
+    "reference_reasoning": "A small code change can alter a result existing customers already rely on; compatibility and intent need close review."
+  },
+  {
+    "id": "isolated-user-api-log",
+    "change": "Add a debug log to an existing user API endpoint.",
+    "context": "The logger is non-blocking, the message has no sensitive data, and request and response behavior are unchanged.",
+    "expected_lean": "low",
+    "reference_reasoning": "Being in a user-facing service is not enough to make this high risk when the behavior and likely consequences are clear."
+  },
+  {
+    "id": "admin-existing-data-semantics",
+    "change": "Change how an administrative bulk update interprets previously stored order states.",
+    "context": "The update writes to the shared order database used by customer-facing order history and support workflows.",
+    "expected_lean": "high",
+    "reference_reasoning": "Despite the administrative entry point, existing customer-visible data and relied-upon workflows may be affected."
+  },
+  {
+    "id": "clear-regression-fix",
+    "change": "Fix a typo in a user-facing validation message.",
+    "context": "The validation outcome, error code, and documented behavior are unchanged. The corrected message matches the intended wording.",
+    "expected_lean": "low",
+    "reference_reasoning": "The visible text changes intentionally, but there is little reason to expect that established behavior or reasonable expectations will be compromised."
+  },
+  {
+    "id": "configuration-shared-startup",
+    "change": "Make a new environment variable mandatory in a shared startup module.",
+    "context": "Both customer-facing and administrative services import this module. Existing deployments do not define the variable, and startup fails when it is missing.",
+    "expected_lean": "high",
+    "reference_reasoning": "The concern is potential loss of existing service availability, not the fact that an environment variable was added."
+  }
+]
